@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================
+   Better defaults
+========================= */
+html {
+  scroll-behavior: smooth;
+}
+
+/* =========================
+   GLOBAL BACKGROUND
+   (prevents white gap on zoom-out)
+========================= */
+html,
+body {
+  min-height: 100%;
+  background: linear-gradient(
+    to bottom,
+    #eaf2ff 0%,
+    #eaf2ff 120px, /* same height as navbar area */
+    #cfe0ff 45%,
+    #9fbfff 100%
+  );
+}
+
+/* Prevent accidental white flashes on scroll / zoom */
+body {
+  background-attachment: fixed;
+}
+
+/* =========================
+   UX POLISH
+========================= */
+
+/* Remove mobile tap highlight */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* =========================
+   TEXT SELECTION (IMPORTANT)
+   Fixes invisible white selection
+========================= */
+::selection {
+  background-color: rgba(0, 0, 0, 0.22);
+  color: #000;
+}
+
+/* Firefox */
+::-moz-selection {
+  background-color: rgba(0, 0, 0, 0.22);
+  color: #000;
+}
+
+/* Stronger selection inside inputs & textareas */
+input::selection,
+textarea::selection {
+  background-color: rgba(0, 0, 0, 0.28);
+  color: #000000;
+}
+
+input::-moz-selection,
+textarea::-moz-selection {
+  background-color: rgba(0, 0, 0, 0.28);
+  color: #000;
+}
+
+/* =========================
+   Utility helpers
+========================= */
+
+/* Fix: invertImg class (used for icons on light bg) */
+.invertImg {
+  filter: invert(0.23);
+}
+
+/* =========================
+   DARK AREAS: selection should be visible
+   Navbar + Footer
+========================= */
+
+/* Footer selection */
+footer ::selection {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+footer ::-moz-selection {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+
+/* Navbar selection (sticky wrapper / nav itself) */
+nav ::selection {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+nav ::-moz-selection {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+
+/* Also fix selection inside inputs/textarea if they appear in dark areas */
+footer input::selection,
+footer textarea::selection,
+nav input::selection,
+nav textarea::selection {
+  background: rgba(255, 255, 255, 0.28);
+  color: #fff;
+}
+
+footer input::-moz-selection,
+footer textarea::-moz-selection,
+nav input::-moz-selection,
+nav textarea::-moz-selection {
+  background: rgba(255, 255, 255, 0.28);
+  color: #fff;
+}
